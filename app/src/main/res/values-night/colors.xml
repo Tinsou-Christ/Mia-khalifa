@@ -1,4 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="corex_primary">#6C5CE7</color>
+    <color name="corex_primary_dark">#4834d4</color>
+    <color name="corex_accent">#00D2D3</color>
+    <color name="corex_bg_light">#F5F6FA</color>
+    <color name="corex_bg_dark">#121417</color>
+    <color name="corex_amoled">#000000</color>
+    <color name="corex_card_dark">#1C1F26</color>
+    <color name="corex_success">#26de81</color>
+    <color name="corex_warning">#fed330</color>
+    <color name="corex_danger">#fc5c65</color>
+    <color name="corex_text_muted">#8E9AAF</color>
 
+    <!-- Standard Android colorPrimary/colorPrimaryDark aliases -->
+    <color name="colorPrimary">#6C5CE7</color>
+    <color name="colorPrimaryDark">#4834d4</color>
+    <color name="colorAccent">#00D2D3</color>
 </resources>
