@@ -18,8 +18,6 @@ import com.corex.vps.ssh.SshManager;
 import com.corex.vps.ssh.SshSession;
 import com.corex.vps.viewmodel.DashboardViewModel;
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 public class DashboardFragment extends Fragment {
     private FragmentDashboardBinding binding;
@@ -41,7 +39,7 @@ public class DashboardFragment extends Fragment {
         vm = new ViewModelProvider(this).get(DashboardViewModel.class);
 
         AppDatabase.get(requireContext()).serverDao().getAll().observe(getViewLifecycleOwner(), profiles -> {
-            if (profiles != null && !profiles.isEmpty()) {
+            if (profiles != null && !profiles.isEmpty() && !ssh.isConnected()) {
                 connectAndRefresh(profiles.get(0));
             } else {
                 binding.swipeRefresh.setRefreshing(false);
