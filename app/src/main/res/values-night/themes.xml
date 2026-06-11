@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Corex" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/corex_primary</item>
+        <item name="colorSecondary">@color/corex_accent</item>
+        <item name="android:colorBackground">@color/corex_bg_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
