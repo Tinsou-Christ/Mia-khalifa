@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">COREX VPS Manager</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_files">File Manager</string>
+    <string name="nav_editor">Editor</string>
+    <string name="nav_pm2">PM2 Manager</string>
+    <string name="nav_github">GitHub</string>
+    <string name="nav_terminal">Terminal</string>
+    <string name="nav_processes">Processes</string>
+    <string name="nav_claude">Claude Prompt</string>
+    <string name="nav_monitoring">Monitoring</string>
+    <string name="nav_logs">Logs</string>
+    <string name="nav_notifications">Notifications</string>
+    <string name="nav_settings">Settings</string>
+</resources>

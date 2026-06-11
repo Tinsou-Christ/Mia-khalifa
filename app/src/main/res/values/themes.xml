@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Corex" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/corex_primary</item>
+        <item name="colorPrimaryDark">@color/corex_primary_dark</item>
+        <item name="colorSecondary">@color/corex_accent</item>
+        <item name="android:colorBackground">@color/corex_bg_light</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.Corex.Splash" parent="Theme.Corex">
+        <item name="android:windowBackground">@color/corex_primary</item>
+    </style>
+
+    <!-- AMOLED variant; apply programmatically via ThemeManager -->
+    <style name="Theme.Corex.Amoled" parent="Theme.Corex">
+        <item name="android:colorBackground">@color/corex_amoled</item>
+    </style>
+
+    <style name="GlassCard" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">2dp</item>
+        <item name="contentPadding">16dp</item>
+    </style>
+</resources>
