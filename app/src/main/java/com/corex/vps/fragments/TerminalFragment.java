@@ -32,19 +32,20 @@ public class TerminalFragment extends Fragment {
         super.onViewCreated(v, s);
         ssh = new SshManager();
 
-        new Thread(() -> {
-            try {
-                List<ServerProfile> profiles = AppDatabase.get(requireContext()).serverDao().getAll().getValue();
-                if (profiles != null && !profiles.isEmpty()) {
-                    ServerProfile p = profiles.get(0);
-                    ssh.connect(new SshSession(p.host, p.port, p.username, null, null));
-                    appendOutput("Connected to " + p.host + "\n$ ");
-                }
-            } catch (Exception e) {
-                requireActivity().runOnUiThread(() ->
-                    Toast.makeText(requireContext(), "Connection failed: " + e.getMessage(), Toast.LENGTH_LONG).show());
+        AppDatabase.get(requireContext()).serverDao().getAll().observe(getViewLifecycleOwner(), profiles -> {
+            if (profiles != null && !profiles.isEmpty() && !ssh.isConnected()) {
+                new Thread(() -> {
+                    try {
+                        ServerProfile p = profiles.get(0);
+                        ssh.connect(new SshSession(p.host, p.port, p.username, null, null));
+                        appendOutput("Connected to " + p.host + "\n$ ");
+                    } catch (Exception e) {
+                        requireActivity().runOnUiThread(() ->
+                            Toast.makeText(requireContext(), "Connection failed: " + e.getMessage(), Toast.LENGTH_LONG).show());
+                    }
+                }).start();
             }
-        }).start();
+        });
 
         binding.btnSend.setOnClickListener(v2 -> executeCommand());
         binding.etCommand.setOnEditorActionListener((tv, actionId, ev) -> {

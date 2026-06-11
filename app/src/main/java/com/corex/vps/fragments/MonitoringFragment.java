@@ -46,7 +46,11 @@ public class MonitoringFragment extends Fragment {
         repo = new MonitoringRepository(ssh);
 
         setupChart();
-        connectAndStart();
+        AppDatabase.get(requireContext()).serverDao().getAll().observe(getViewLifecycleOwner(), profiles -> {
+            if (profiles != null && !profiles.isEmpty() && !ssh.isConnected()) {
+                connectAndStart(profiles.get(0));
+            }
+        });
     }
 
     private void setupChart() {
@@ -83,15 +87,11 @@ public class MonitoringFragment extends Fragment {
         binding.chart.setData(new LineData(cpuSet, ramSet, diskSet));
     }
 
-    private void connectAndStart() {
+    private void connectAndStart(ServerProfile profile) {
         new Thread(() -> {
             try {
-                List<ServerProfile> profiles = AppDatabase.get(requireContext()).serverDao().getAll().getValue();
-                if (profiles != null && !profiles.isEmpty()) {
-                    ServerProfile p = profiles.get(0);
-                    ssh.connect(new SshSession(p.host, p.port, p.username, null, null));
-                    startMonitoring();
-                }
+                ssh.connect(new SshSession(profile.host, profile.port, profile.username, null, null));
+                startMonitoring();
             } catch (Exception e) {
                 requireActivity().runOnUiThread(() ->
                     Toast.makeText(requireContext(), "Connection failed: " + e.getMessage(), Toast.LENGTH_LONG).show());

@@ -38,19 +38,19 @@ public class ProcessesFragment extends Fragment {
         binding.recyclerProcesses.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.recyclerProcesses.setAdapter(adapter);
         binding.swipeRefresh.setOnRefreshListener(this::loadProcesses);
-        connectAndLoad();
+        AppDatabase.get(requireContext()).serverDao().getAll().observe(getViewLifecycleOwner(), profiles -> {
+            if (profiles != null && !profiles.isEmpty() && !ssh.isConnected()) {
+                connectAndLoad(profiles.get(0));
+            }
+        });
     }
 
-    private void connectAndLoad() {
+    private void connectAndLoad(ServerProfile profile) {
         binding.swipeRefresh.setRefreshing(true);
         new Thread(() -> {
             try {
-                List<ServerProfile> profiles = AppDatabase.get(requireContext()).serverDao().getAll().getValue();
-                if (profiles != null && !profiles.isEmpty()) {
-                    ServerProfile p = profiles.get(0);
-                    ssh.connect(new SshSession(p.host, p.port, p.username, null, null));
-                    loadProcesses();
-                }
+                ssh.connect(new SshSession(profile.host, profile.port, profile.username, null, null));
+                loadProcesses();
             } catch (Exception e) {
                 requireActivity().runOnUiThread(() -> {
                     Toast.makeText(requireContext(), "Connection failed: " + e.getMessage(), Toast.LENGTH_LONG).show();

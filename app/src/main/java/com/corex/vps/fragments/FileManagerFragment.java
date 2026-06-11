@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.corex.vps.adapters.FileAdapter;
 import com.corex.vps.database.AppDatabase;
 import com.corex.vps.database.ServerProfile;
-import com.corex.vps.databinding.FragmentManagerBinding;
+import com.corex.vps.databinding.FragmentFileManagerBinding;
 import com.corex.vps.models.FileItem;
 import com.corex.vps.ssh.SftpManager;
 import com.corex.vps.ssh.SshManager;
@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FileManagerFragment extends Fragment implements FileAdapter.OnFileClickListener {
-    private FragmentManagerBinding binding;
+    private FragmentFileManagerBinding binding;
     private SshManager ssh;
     private SftpManager sftp;
     private FileAdapter adapter;
@@ -29,7 +29,7 @@ public class FileManagerFragment extends Fragment implements FileAdapter.OnFileC
 
     @Nullable @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        binding = FragmentManagerBinding.inflate(inflater, container, false);
+        binding = FragmentFileManagerBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
 
@@ -42,18 +42,18 @@ public class FileManagerFragment extends Fragment implements FileAdapter.OnFileC
         binding.recyclerFiles.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.recyclerFiles.setAdapter(adapter);
         binding.tvPath.setText(currentPath);
-        connectAndLoad();
+        AppDatabase.get(requireContext()).serverDao().getAll().observe(getViewLifecycleOwner(), profiles -> {
+            if (profiles != null && !profiles.isEmpty() && !ssh.isConnected()) {
+                connectAndLoad(profiles.get(0));
+            }
+        });
     }
 
-    private void connectAndLoad() {
+    private void connectAndLoad(ServerProfile profile) {
         new Thread(() -> {
             try {
-                List<ServerProfile> profiles = AppDatabase.get(requireContext()).serverDao().getAll().getValue();
-                if (profiles != null && !profiles.isEmpty()) {
-                    ServerProfile p = profiles.get(0);
-                    ssh.connect(new SshSession(p.host, p.port, p.username, null, null));
-                    loadPath(currentPath);
-                }
+                ssh.connect(new SshSession(profile.host, profile.port, profile.username, null, null));
+                loadPath(currentPath);
             } catch (Exception e) {
                 requireActivity().runOnUiThread(() ->
                     Toast.makeText(requireContext(), "Connection failed: " + e.getMessage(), Toast.LENGTH_LONG).show());

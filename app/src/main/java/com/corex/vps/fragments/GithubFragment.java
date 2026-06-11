@@ -30,18 +30,19 @@ public class GithubFragment extends Fragment {
         super.onViewCreated(v, s);
         ssh = new SshManager();
 
-        new Thread(() -> {
-            try {
-                List<ServerProfile> profiles = AppDatabase.get(requireContext()).serverDao().getAll().getValue();
-                if (profiles != null && !profiles.isEmpty()) {
-                    ServerProfile p = profiles.get(0);
-                    ssh.connect(new SshSession(p.host, p.port, p.username, null, null));
-                }
-            } catch (Exception e) {
-                requireActivity().runOnUiThread(() ->
-                    Toast.makeText(requireContext(), "Connection failed: " + e.getMessage(), Toast.LENGTH_LONG).show());
+        AppDatabase.get(requireContext()).serverDao().getAll().observe(getViewLifecycleOwner(), profiles -> {
+            if (profiles != null && !profiles.isEmpty() && !ssh.isConnected()) {
+                new Thread(() -> {
+                    try {
+                        ServerProfile p = profiles.get(0);
+                        ssh.connect(new SshSession(p.host, p.port, p.username, null, null));
+                    } catch (Exception e) {
+                        requireActivity().runOnUiThread(() ->
+                            Toast.makeText(requireContext(), "Connection failed: " + e.getMessage(), Toast.LENGTH_LONG).show());
+                    }
+                }).start();
             }
-        }).start();
+        });
 
         binding.btnPull.setOnClickListener(v2 -> runGit("git pull"));
         binding.btnPush.setOnClickListener(v2 -> runGit("git push"));

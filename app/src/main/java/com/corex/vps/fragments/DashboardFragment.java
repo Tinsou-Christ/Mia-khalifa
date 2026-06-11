@@ -18,6 +18,8 @@ import com.corex.vps.ssh.SshManager;
 import com.corex.vps.ssh.SshSession;
 import com.corex.vps.viewmodel.DashboardViewModel;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class DashboardFragment extends Fragment {
     private FragmentDashboardBinding binding;
@@ -38,7 +40,14 @@ public class DashboardFragment extends Fragment {
         repo = new MonitoringRepository(ssh);
         vm = new ViewModelProvider(this).get(DashboardViewModel.class);
 
-        connectAndRefresh();
+        AppDatabase.get(requireContext()).serverDao().getAll().observe(getViewLifecycleOwner(), profiles -> {
+            if (profiles != null && !profiles.isEmpty()) {
+                connectAndRefresh(profiles.get(0));
+            } else {
+                binding.swipeRefresh.setRefreshing(false);
+                Toast.makeText(requireContext(), "No server configured", Toast.LENGTH_SHORT).show();
+            }
+        });
 
         vm.getStats().observe(getViewLifecycleOwner(), stats -> {
             if (stats == null) return;
@@ -67,21 +76,12 @@ public class DashboardFragment extends Fragment {
         binding.swipeRefresh.setOnRefreshListener(() -> vm.refresh(repo));
     }
 
-    private void connectAndRefresh() {
+    private void connectAndRefresh(ServerProfile profile) {
         binding.swipeRefresh.setRefreshing(true);
         new Thread(() -> {
             try {
-                List<ServerProfile> profiles = AppDatabase.get(requireContext()).serverDao().getAll().getValue();
-                if (profiles != null && !profiles.isEmpty()) {
-                    ServerProfile p = profiles.get(0);
-                    ssh.connect(new SshSession(p.host, p.port, p.username, null, null));
-                    vm.refresh(repo);
-                } else {
-                    requireActivity().runOnUiThread(() -> {
-                        Toast.makeText(requireContext(), "No server configured", Toast.LENGTH_SHORT).show();
-                        binding.swipeRefresh.setRefreshing(false);
-                    });
-                }
+                ssh.connect(new SshSession(profile.host, profile.port, profile.username, null, null));
+                vm.refresh(repo);
             } catch (Exception e) {
                 requireActivity().runOnUiThread(() -> {
                     Toast.makeText(requireContext(), "Connection failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
