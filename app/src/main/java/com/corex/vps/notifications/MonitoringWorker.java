@@ -14,7 +14,6 @@ import com.corex.vps.repository.MonitoringRepository;
 import com.corex.vps.ssh.SshManager;
 import com.corex.vps.ssh.SshSession;
 import com.corex.vps.utils.Constants;
-import kotlin.Result;
 
 public class MonitoringWorker extends CoroutineWorker {
     public MonitoringWorker(@NonNull Context ctx, @NonNull WorkerParameters params) {
@@ -23,7 +22,7 @@ public class MonitoringWorker extends CoroutineWorker {
 
     @NonNull
     @Override
-    public Result doWork() {
+    public androidx.work.ListenableWorker.Result doWork() {
         try {
             java.util.List<ServerProfile> profiles =
                     AppDatabase.get(getApplicationContext()).serverDao().getAll().getValue();
@@ -42,9 +41,9 @@ public class MonitoringWorker extends CoroutineWorker {
             } finally {
                 ssh.disconnect();
             }
-            return Result.success();
+            return androidx.work.ListenableWorker.Result.success();
         } catch (Exception e) {
-            return Result.success();
+            return androidx.work.ListenableWorker.Result.success();
         }
     }
 
