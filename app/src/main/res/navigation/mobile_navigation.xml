@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@id/nav_dashboard">
+
+    <fragment
+        android:id="@+id/nav_dashboard"
+        android:name="com.corex.vps.fragments.DashboardFragment"
+        android:label="@string/nav_dashboard"
+        tools:layout="@layout/fragment_dashboard" />
+
+    <fragment
+        android:id="@+id/nav_files"
+        android:name="com.corex.vps.fragments.FileManagerFragment"
+        android:label="@string/nav_files"
+        tools:layout="@layout/fragment_file_manager" />
+
+    <fragment
+        android:id="@+id/nav_editor"
+        android:name="com.corex.vps.fragments.EditorFragment"
+        android:label="@string/nav_editor"
+        tools:layout="@layout/fragment_editor" />
+
+    <fragment
+        android:id="@+id/nav_pm2"
+        android:name="com.corex.vps.fragments.Pm2Fragment"
+        android:label="@string/nav_pm2"
+        tools:layout="@layout/fragment_pm2" />
+
+    <fragment
+        android:id="@+id/nav_github"
+        android:name="com.corex.vps.fragments.GithubFragment"
+        android:label="@string/nav_github"
+        tools:layout="@layout/fragment_github" />
+
+    <fragment
+        android:id="@+id/nav_terminal"
+        android:name="com.corex.vps.fragments.TerminalFragment"
+        android:label="@string/nav_terminal"
+        tools:layout="@layout/fragment_terminal" />
+
+    <fragment
+        android:id="@+id/nav_processes"
+        android:name="com.corex.vps.fragments.ProcessesFragment"
+        android:label="@string/nav_processes"
+        tools:layout="@layout/fragment_processes" />
+
+    <fragment
+        android:id="@+id/nav_claude"
+        android:name="com.corex.vps.fragments.ClaudePromptFragment"
+        android:label="@string/nav_claude"
+        tools:layout="@layout/fragment_claude_prompt" />
+
+    <fragment
+        android:id="@+id/nav_monitoring"
+        android:name="com.corex.vps.fragments.MonitoringFragment"
+        android:label="@string/nav_monitoring"
+        tools:layout="@layout/fragment_monitoring" />
+
+    <fragment
+        android:id="@+id/nav_logs"
+        android:name="com.corex.vps.fragments.LogsFragment"
+        android:label="@string/nav_logs"
+        tools:layout="@layout/fragment_logs" />
+
+    <fragment
+        android:id="@+id/nav_notifications"
+        android:name="com.corex.vps.fragments.NotificationsFragment"
+        android:label="@string/nav_notifications"
+        tools:layout="@layout/fragment_notifications" />
+
+    <fragment
+        android:id="@+id/nav_settings"
+        android:name="com.corex.vps.fragments.SettingsFragment"
+        android:label="@string/nav_settings"
+        tools:layout="@layout/fragment_settings" />
+</navigation>
