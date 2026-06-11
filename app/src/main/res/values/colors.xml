@@ -12,8 +12,8 @@
     <color name="corex_danger">#fc5c65</color>
     <color name="corex_text_muted">#8E9AAF</color>
 
-    <!-- Standard Android colorPrimary/colorPrimaryDark aliases -->
-    <color name="colorPrimary">@color/corex_primary</color>
-    <color name="colorPrimaryDark">@color/corex_primary_dark</color>
-    <color name="colorAccent">@color/corex_accent</color>
+    <!-- Standard Android colorPrimary/colorPrimaryDark aliases (hex values required) -->
+    <color name="colorPrimary">#6C5CE7</color>
+    <color name="colorPrimaryDark">#4834d4</color>
+    <color name="colorAccent">#00D2D3</color>
 </resources>
